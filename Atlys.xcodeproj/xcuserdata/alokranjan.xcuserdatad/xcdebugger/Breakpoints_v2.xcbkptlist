@@ -18,6 +18,36 @@
             endingLineNumber = "61"
             landmarkName = "handleDragGestureEnd(value:geometryWidth:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "23BB4EE5-BF40-4C0D-9BD3-62027D1369AC - e89219d421b201b"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Atlys.CarouselViewModel.updateIndexBasedOnVelocity(CoreGraphics.CGFloat) -&gt; ()"
+                  moduleName = "Atlys.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/alokranjan/Documents/Atlys/Atlys/ViewModels/CarouselViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "61"
+                  endingLineNumber = "61">
+               </Location>
+               <Location
+                  uuid = "23BB4EE5-BF40-4C0D-9BD3-62027D1369AC - d97291d810f86a10"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 () -&gt; () in Atlys.CarouselViewModel.handleDragGestureEnd(value: SwiftUI.DragGesture.Value, geometryWidth: CoreGraphics.CGFloat) -&gt; ()"
+                  moduleName = "Atlys.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/alokranjan/Documents/Atlys/Atlys/ViewModels/CarouselViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "61"
+                  endingLineNumber = "61">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -34,6 +64,36 @@
             endingLineNumber = "69"
             landmarkName = "calculateScale(for:in:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "42C22D3F-7D22-488B-9027-C5C3846C885E - 9bdfdb4baa23f8fe"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Atlys.CarouselViewModel.updateIndexBasedOnOffset(_: CoreGraphics.CGFloat, cardWidth: CoreGraphics.CGFloat) -&gt; ()"
+                  moduleName = "Atlys.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/alokranjan/Documents/Atlys/Atlys/ViewModels/CarouselViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "69"
+                  endingLineNumber = "69">
+               </Location>
+               <Location
+                  uuid = "42C22D3F-7D22-488B-9027-C5C3846C885E - b46a524b4241ce04"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "Atlys.CarouselViewModel.calculateScale(for: SwiftUI.GeometryProxy, in: SwiftUI.GeometryProxy) -&gt; CoreGraphics.CGFloat"
+                  moduleName = "Atlys.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/alokranjan/Documents/Atlys/Atlys/ViewModels/CarouselViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "69"
+                  endingLineNumber = "69">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>
