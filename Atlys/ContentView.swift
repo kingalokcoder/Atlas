@@ -8,10 +8,16 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var currentIndex: Int = 0
+    
     var body: some View {
         VStack {
-            CarouselView()
+            CarouselView(currentItemIndex: $currentIndex)
                 .padding(.vertical)
+            
+            // You can use currentIndex to update other UI elements
+            Text("Current Item: \(currentIndex + 1) of \(CarouselViewModel.defaultItems.count)")
+                .padding()
         }
     }
 }

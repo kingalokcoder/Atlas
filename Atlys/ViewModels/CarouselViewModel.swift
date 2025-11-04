@@ -12,8 +12,15 @@ import SwiftUI
 final class CarouselViewModel: ObservableObject {
     // MARK: - Published Properties
     @Published private(set) var items: [CarouselItem]
-    @Published var currentIndex: Int = 0
+    @Published var currentIndex: Int = 0 {
+        didSet {
+            onIndexChange?(currentIndex)
+        }
+    }
     @Published var offset: CGFloat = 0
+    
+    // MARK: - Callback
+    var onIndexChange: ((Int) -> Void)?
     
     // MARK: - Constants
     let spacing: CGFloat = 0
@@ -36,13 +43,21 @@ final class CarouselViewModel: ObservableObject {
         let predictedEndOffset = value.predictedEndTranslation.width
         let velocityThreshold: CGFloat = 300
         
+        // Store the old index for animation calculation
+        let oldIndex = currentIndex
+        
         if abs(value.velocity.width) > velocityThreshold {
             updateIndexBasedOnVelocity(value.velocity.width)
         } else {
             updateIndexBasedOnOffset(predictedEndOffset, cardWidth: cardWidth)
         }
         
-        withAnimation(.interactiveSpring()) {
+        // Calculate the exact offset needed for smooth transition
+        let indexDifference = CGFloat(oldIndex - currentIndex)
+        let targetOffset = indexDifference * cardWidth
+        
+        // Animate to the new position
+        withAnimation(.interpolatingSpring(stiffness: 300, damping: 30)) {
             offset = 0
         }
     }
