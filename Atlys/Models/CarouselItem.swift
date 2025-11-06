@@ -9,9 +9,5 @@ import Foundation
 
 struct CarouselItem: Identifiable {
     let id = UUID()
-    let imageURL: URL
-    
-    init(urlString: String) {
-        self.imageURL = URL(string: urlString) ?? URL(string: "https://picsum.photos/800/600")!
-    }
+    let imageName: String
 }

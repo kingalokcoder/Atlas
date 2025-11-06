@@ -94,10 +94,10 @@ final class CarouselViewModel: ObservableObject {
 // MARK: - Default Data
 extension CarouselViewModel {
     static var defaultItems: [CarouselItem] = [
-        CarouselItem(urlString: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=1000&auto=format&fit=crop"),
-        CarouselItem(urlString: "https://images.unsplash.com/photo-1506351421178-63b52a2d2562?q=80&w=1000&auto=format&fit=crop"),
-        CarouselItem(urlString: "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1000&auto=format&fit=crop"),
-        CarouselItem(urlString: "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?q=80&w=1000&auto=format&fit=crop"),
-        CarouselItem(urlString: "https://images.unsplash.com/photo-1593181629852-1e93b4aa7934?q=80&w=1000&auto=format&fit=crop")
+        CarouselItem(imageName: "country1"),
+        CarouselItem(imageName: "country2"),
+        CarouselItem(imageName: "country3"),
+        CarouselItem(imageName: "country4"),
+        CarouselItem(imageName: "country5")
     ]
 }
