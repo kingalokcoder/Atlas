@@ -89,6 +89,36 @@ final class CarouselViewModel: ObservableObject {
             }
         }
     }
+    
+    // MARK: - Public Layout Methods
+    func calculateHorizontalOffset(geometryWidth: CGFloat, itemWidth: CGFloat) -> CGFloat {
+        // Calculate the center position
+        let centerPosition = (geometryWidth - itemWidth) / 2
+        
+        // Calculate the offset based on current index
+        let indexOffset = CGFloat(currentIndex) * -(itemWidth + spacing)
+        
+        // Add the drag offset for smooth animation
+        return centerPosition + indexOffset + offset
+    }
+    
+    func calculateItemScale(for index: Int, geometryWidth: CGFloat, itemWidth: CGFloat) -> CGFloat {
+        let scrollOffset = -CGFloat(currentIndex) * (itemWidth + spacing) + offset
+        let itemOffset = CGFloat(index) * (itemWidth + spacing)
+        let distance = abs(itemOffset + scrollOffset)
+        
+        // Calculate scale based on distance from center
+        let maxScale: CGFloat = 1.2 // Maximum zoom for centered item
+        let minScale: CGFloat = 0.8 // Minimum scale for outer items
+        let maxDistance = itemWidth * 1.5
+        
+        if distance > maxDistance {
+            return minScale
+        } else {
+            let scale = maxScale - (distance / maxDistance) * (maxScale - minScale)
+            return scale
+        }
+    }
 }
 
 // MARK: - Default Data

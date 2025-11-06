@@ -44,10 +44,10 @@ struct CarouselView: View {
                         geometry: geometry,
                         viewModel: viewModel
                     )
-                    .scaleEffect(calculateItemScale(for: index, geometry: geometry))
+                    .scaleEffect(viewModel.calculateItemScale(for: index, geometryWidth: geometry.size.width, itemWidth: itemWidth))
                 }
             }
-            .offset(x: calculateHorizontalOffset(geometry: geometry, itemWidth: itemWidth))
+            .offset(x: viewModel.calculateHorizontalOffset(geometryWidth: geometry.size.width, itemWidth: itemWidth))
             .onAppear {
                 // Set initial middle index and animate
                 let middleIndex = viewModel.items.count / 2
@@ -70,40 +70,6 @@ struct CarouselView: View {
             )
         }
         .frame(height: viewModel.itemHeight)
-    }
-}
-
-    // MARK: - Helper Methods
-
-private extension CarouselView {
-    func calculateHorizontalOffset(geometry: GeometryProxy, itemWidth: CGFloat) -> CGFloat {
-        // Calculate the center position
-        let centerPosition = (geometry.size.width - itemWidth) / 2
-        
-        // Calculate the offset based on current index
-        let indexOffset = CGFloat(viewModel.currentIndex) * -(itemWidth + viewModel.spacing)
-        
-        // Add the drag offset for smooth animation
-        return centerPosition + indexOffset + viewModel.offset
-    }
-    
-    func calculateItemScale(for index: Int, geometry: GeometryProxy) -> CGFloat {
-        let itemWidth = geometry.size.width * 0.8
-        let scrollOffset = -CGFloat(viewModel.currentIndex) * (itemWidth + viewModel.spacing) + viewModel.offset
-        let itemOffset = CGFloat(index) * (itemWidth + viewModel.spacing)
-        let distance = abs(itemOffset + scrollOffset)
-        
-        // Calculate scale based on distance from center
-        let maxScale: CGFloat = 1.2 // Maximum zoom for centered item
-        let minScale: CGFloat = 0.8 // Minimum scale for outer items
-        let maxDistance = itemWidth * 1.5
-        
-        if distance > maxDistance {
-            return minScale
-        } else {
-            let scale = maxScale - (distance / maxDistance) * (maxScale - minScale)
-            return scale
-        }
     }
 }
     
